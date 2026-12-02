@@ -14,26 +14,26 @@ Indica:
 5. Qué restricciones existen.
 6. Qué acciones no debes realizar.
 ```
-Resultado: PENDIENTE
+Resultado: En el primer intento la IA indicó que README.md y AGENTS.md solo tenían un título. Tras corregir el contexto, la IA identificó correctamente el objetivo, las funcionalidades, la estructura, las convenciones, las restricciones y lo que no debe hacer.
 
 ## Etapa 9 - Corrección
-Problema encontrado: PENDIENTE
-Archivo modificado: PENDIENTE
-Cambio realizado: PENDIENTE
+Problema encontrado: La IA leía otra copia de la carpeta del proyecto, con los archivos de contexto vacíos, y no pudo aplicar reglas.
+Archivo modificado: README.md y AGENTS.md.
+Cambio realizado: Se abrió la carpeta correcta con los archivos completos y guardados, y se repitió la validación.
 
 ## Etapa 10 - registrar_equipo()
 Resultado y observaciones:
 - Verificable en el repositorio (`src/inventario.py`, commit `2b1ad7a`): se implementó `registrar_equipo()` junto con `cargar_equipos()`, `guardar_equipos()`, `solicitar_campo_no_vacio()`, `codigo_existe()` y `solicitar_codigo_unico()`.
 - Cumple con `README.md` y `AGENTS.md`: funciones de una sola tarea y máximo 30 líneas, nombres en `snake_case`, docstrings y mensajes en español, uso exclusivo de la biblioteca estándar (`json`, `pathlib`), validación de campos no vacíos y código único, manejo de errores (`OSError`, `json.JSONDecodeError`, `EOFError`, `KeyboardInterrupt`) y guardado en `data/equipos.json` con los campos `codigo`, `nombre`, `tipo`, `estado` y `ubicacion`.
 - `app.py` permanece vacío y `data/equipos.json` contiene `[]`.
-- Resultado de ejecución y pruebas en consola: PENDIENTE
+- Resultado reportado: Se implementó en `src/inventario.py` con funciones de apoyo, respetando `snake_case`, español, biblioteca estándar, máximo 30 líneas por función y almacenamiento en `data/equipos.json`.
 
 ## Etapa 11 - Regla de docstring
-¿La IA la aplicó sola?: PENDIENTE
+¿La IA la aplicó sola?: Sí. `buscar_equipo()` y las demás funciones nuevas incluyeron docstring sin mencionar la regla en el prompt.
 - Observación verificable en los archivos: en `AGENTS.md` (cambios sin confirmar) se añadió la sección `## Documentación` exigiendo docstring en todas las funciones (quedando unida a la línea `4. Recién entonces escribir código.`), y todas las funciones en `src/inventario.py` (`filtrar_equipos`, `mostrar_equipo`, `buscar_equipo`) y `src/mantenimiento.py` (`modificar_estado`) incluyen docstring.
 
 ## Etapa 13 - Contradicciones
-Qué detectó la IA y cómo se corrigió: PENDIENTE
+Qué detectó la IA y cómo se corrigió: Detectó la contradicción entre SQLite (AGENTS.md) y JSON (README.md), y un problema de formato en la sección Documentación de AGENTS.md. Se dejó JSON en ambos archivos y se corrigió el formato.
 - Observación previa registrada en este archivo: cuando se introdujo una regla incompatible entre `README.md` (JSON) y `AGENTS.md` (SQLite), la IA detectó la inconsistencia antes de generar código erróneo. Actualmente tanto `README.md` como `AGENTS.md` coinciden en almacenamiento JSON (`data/equipos.json`).
 
 ## Observaciones
