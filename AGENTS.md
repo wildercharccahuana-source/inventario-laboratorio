@@ -37,4 +37,6 @@ Los equipos se guardan en data/equipos.json con los campos:
 1. Leer README.md y AGENTS.md.
 2. Indicar qué archivo se modificará.
 3. Indicar qué reglas se aplicarán.
-4. Recién entonces escribir código.
+4. Recién entonces escribir código.## Documentación
+- Todas las funciones deben incluir docstring.
+- El docstring debe describir brevemente el propósito de la función.

@@ -98,3 +98,52 @@ def registrar_equipo(ruta: Path = RUTA_EQUIPOS) -> dict | None:
 
     print("Equipo registrado correctamente.")
     return equipo
+
+
+def filtrar_equipos(equipos: list[dict], termino: str) -> list[dict]:
+    """Filtra los equipos cuyo código o nombre coincide con el término buscado."""
+    termino_normalizado = termino.strip().lower()
+    return [
+        equipo
+        for equipo in equipos
+        if isinstance(equipo, dict)
+        and (
+            termino_normalizado in str(equipo.get("codigo", "")).strip().lower()
+            or termino_normalizado in str(equipo.get("nombre", "")).strip().lower()
+        )
+    ]
+
+
+def mostrar_equipo(equipo: dict) -> None:
+    """Muestra en consola la información completa de un equipo."""
+    print(
+        f"- Código: {equipo.get('codigo', '')} | "
+        f"Nombre: {equipo.get('nombre', '')} | "
+        f"Tipo: {equipo.get('tipo', '')} | "
+        f"Estado: {equipo.get('estado', '')} | "
+        f"Ubicación: {equipo.get('ubicacion', '')}"
+    )
+
+
+def buscar_equipo(ruta: Path = RUTA_EQUIPOS) -> list[dict] | None:
+    """Busca equipos por código o nombre y muestra los resultados en consola."""
+    equipos = cargar_equipos(ruta)
+    if equipos is None:
+        return None
+    if not equipos:
+        print("No hay equipos registrados en el inventario.")
+        return []
+
+    termino = solicitar_campo_no_vacio("código o nombre a buscar")
+    if termino is None:
+        return None
+
+    encontrados = filtrar_equipos(equipos, termino)
+    if not encontrados:
+        print("No se encontraron equipos que coincidan con la búsqueda.")
+        return []
+
+    print(f"Equipos encontrados ({len(encontrados)}):")
+    for equipo in encontrados:
+        mostrar_equipo(equipo)
+    return encontrados
